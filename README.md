@@ -2,6 +2,8 @@
 
 Shows where the International Space Station is right now, and the path of its last orbit, on a live map.
 
+![Live map with the ISS and its last orbit](docs/iss-map.png)
+
 - **Backend:** ASP.NET Core Web API (.NET 10), Entity Framework Core
 - **Database:** PostgreSQL
 - **Frontend:** Angular 22, Leaflet, Geoapify maps
