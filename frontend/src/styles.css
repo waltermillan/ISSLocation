@@ -1,0 +1,9 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* Leaflet creates this element, so its style cannot live inside a component. */
+.iss-icon {
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 70%));
+}

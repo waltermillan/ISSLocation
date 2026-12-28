@@ -1,0 +1,14 @@
+# .NET
+bin/
+obj/
+logs/
+*.user
+.vs/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Local secrets
+.env

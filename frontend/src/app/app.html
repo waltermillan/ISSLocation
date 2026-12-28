@@ -1,0 +1,29 @@
+@if (mapConfig(); as config) {
+  <app-iss-map [track]="track()" [config]="config" [follow]="follow()" [showPath]="showPath()" />
+}
+
+<section class="panel">
+  <h1>Where is the ISS?</h1>
+
+  <p class="state" [class.live]="state().live" role="status">{{ state().text }}</p>
+
+  @if (position(); as current) {
+    <dl>
+      <dt>Latitude</dt>
+      <dd>{{ current.latitude | number: '1.4-4' }}°</dd>
+      <dt>Longitude</dt>
+      <dd>{{ current.longitude | number: '1.4-4' }}°</dd>
+      <dt>Updated</dt>
+      <dd>{{ current.recordedAt | date: 'HH:mm:ss' }}</dd>
+    </dl>
+  }
+
+  <label>
+    <input type="checkbox" [checked]="follow()" (change)="follow.set(!follow())" />
+    Follow the ISS
+  </label>
+  <label>
+    <input type="checkbox" [checked]="showPath()" (change)="showPath.set(!showPath())" />
+    Show path (last 90 minutes)
+  </label>
+</section>
