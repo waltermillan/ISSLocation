@@ -7,12 +7,18 @@ namespace Core.Services;
 /// <summary>Reads the current ISS position and stores it.</summary>
 public class IssTrackingService(IIssLocationClient client, IUnitOfWork unitOfWork, TimeProvider timeProvider)
 {
+    // An API can keep answering "success" with a position from hours ago.
+    private static readonly TimeSpan MaxAge = TimeSpan.FromMinutes(2);
+
     public async Task<SyncResult> SyncAsync(CancellationToken cancellationToken)
     {
         IssPosition position;
         try
         {
             position = await client.GetCurrentAsync(cancellationToken);
+
+            if (UtcNow - position.RecordedAt > MaxAge)
+                throw new IssClientException($"The ISS API returned an old position ({position.RecordedAt:u}).");
         }
         catch (IssClientException exception)
         {

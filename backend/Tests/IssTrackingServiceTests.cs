@@ -46,6 +46,16 @@ public class IssTrackingServiceTests
     }
 
     [Fact]
+    public async Task Rejects_an_old_position()
+    {
+        var result = await ServiceReading(() => IssPosition.Create(10, 20, Now.AddHours(-11))).SyncAsync(CancellationToken.None);
+
+        Assert.Equal(SyncResult.Failed, result);
+        Assert.Empty(_unitOfWork.StoredPositions);
+        Assert.Single(_unitOfWork.StoredErrors);
+    }
+
+    [Fact]
     public async Task Clean_up_removes_only_old_rows()
     {
         _unitOfWork.Add(IssPosition.Create(0, 0, Now.AddDays(-8)));

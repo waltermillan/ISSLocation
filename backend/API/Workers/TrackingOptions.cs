@@ -6,7 +6,7 @@ public class TrackingOptions
 {
     public const string Section = "Tracking";
 
-    // Open Notify asks clients not to poll more than once every 5 seconds.
+    // The ISS API is free and shared, so do not ask too often.
     [Range(5, 3600)]
     public int IntervalSeconds { get; set; } = 10;
 

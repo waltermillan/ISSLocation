@@ -12,14 +12,14 @@ Shows where the International Space Station is right now, and the path of its la
 ISS API --> Worker (every 10 s) --> PostgreSQL --> REST API --> Angular map
 ```
 
-The position comes from [Where the ISS at](https://wheretheiss.at/w/developer). If it fails, or sends an old position, the worker uses [Open Notify](http://open-notify.org/) as a backup.
+The position comes from [Where the ISS at](https://wheretheiss.at/w/developer). If a reading fails or is too old, the error is stored and the worker tries again 10 seconds later.
 
 The browser only talks to our API. Saving each reading is what makes it possible to draw the path.
 
 | Project | Contents |
 |---|---|
 | `backend/Core` | Entities, interfaces and the tracking service. No external packages |
-| `backend/Infrastructure` | EF Core, repositories and the clients of both ISS APIs |
+| `backend/Infrastructure` | EF Core, repositories and the client of the ISS API |
 | `backend/API` | Controllers, DTOs and the background worker |
 | `backend/Tests` | Unit tests (xUnit) |
 | `frontend` | Angular application |

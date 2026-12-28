@@ -1,3 +1,4 @@
+using System.Net;
 using Core.Exceptions;
 using Infrastructure.Clients;
 
@@ -21,10 +22,27 @@ public class WhereTheIssAtClientTests
     [Theory]
     [InlineData("{}")]
     [InlineData("null")]
+    [InlineData("<html>Error</html>")]
     [InlineData("""{"latitude":95,"longitude":0,"timestamp":1765556396}""")]
     public async Task Invalid_answers_become_a_client_exception(string body)
     {
         var client = new WhereTheIssAtClient(FakeHttpHandler.ClientReturning(body));
+
+        await Assert.ThrowsAsync<IssClientException>(() => client.GetCurrentAsync(CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task Http_errors_become_a_client_exception()
+    {
+        var client = new WhereTheIssAtClient(FakeHttpHandler.ClientReturning("", HttpStatusCode.ServiceUnavailable));
+
+        await Assert.ThrowsAsync<IssClientException>(() => client.GetCurrentAsync(CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task Timeouts_become_a_client_exception()
+    {
+        var client = new WhereTheIssAtClient(FakeHttpHandler.ClientThat(() => throw new TaskCanceledException()));
 
         await Assert.ThrowsAsync<IssClientException>(() => client.GetCurrentAsync(CancellationToken.None));
     }
